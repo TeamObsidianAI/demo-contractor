@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProBuild Co. | General Contractor & Renovation</title>
+  <meta name="description" content="ProBuild Co. is a licensed general contractor specializing in home renovations, kitchen & bath remodels, and new construction. Free quotes. Fully insured."/>
+  <meta property="og:title" content="ProBuild Co. — Licensed General Contractor"/>
+  <meta property="og:description" content="Home renovations, kitchen & bath remodels, additions. Licensed, insured, and local. Get a free quote today."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --navy: #0f1f2e;
+      --navy-mid: #1a3348;
+      --gold: #d4a843;
+      --gold-light: #e8c06a;
+      --white: #ffffff;
+      --off-white: #f8f7f5;
+      --light: #f0ede8;
+      --text: #1a2535;
+      --muted: #6b7a8d;
+      --border: #e2ddd8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15,31,46,0.97); backdrop-filter: blur(8px);
+      padding: 0 5%; height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(212,168,67,0.15);
+    }
+    .logo { display: flex; align-items: center; gap: 0.7rem; }
+    .logo-mark {
+      width: 36px; height: 36px; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem; color: var(--navy);
+    }
+    .logo-text { font-weight: 700; font-size: 1rem; color: var(--white); letter-spacing: 0.5px; }
+    .logo-text span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-phone { display: flex; align-items: center; gap: 0.6rem; color: var(--white); font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+    .nav-phone:hover { color: var(--gold); }
+    .nav-phone .phone-icon { color: var(--gold); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); display: block; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; background: var(--navy);
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; right: 0; top: 0; bottom: 0; width: 45%;
+      background: var(--navy-mid);
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 600px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.3);
+      padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 2rem;
+    }
+    .hero-badge span { font-size: 0.7rem; color: var(--gold); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-sub { color: rgba(255,255,255,0.6); font-size: 1rem; margin-bottom: 2.5rem; max-width: 450px; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold); color: var(--navy);
+      padding: 0.9rem 2rem; font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; border-radius: 2px; transition: background 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-line {
+      border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+      padding: 0.9rem 2rem; font-weight: 500; font-size: 0.9rem;
+      text-decoration: none; border-radius: 2px; transition: all 0.2s;
+    }
+    .btn-line:hover { border-color: var(--gold); color: var(--gold); }
+    .trust-strip {
+      display: flex; gap: 2.5rem; margin-top: 4rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 0.6rem; }
+    .trust-item i { color: var(--gold); font-size: 1rem; }
+    .trust-item span { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+    /* SERVICES */
+    #services { padding: 100px 5%; background: var(--off-white); }
+    .eyebrow { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.6rem; }
+    .heading { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--text); margin-bottom: 1rem; line-height: 1.2; }
+    .subheading { color: var(--muted); max-width: 480px; margin-bottom: 3.5rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card {
+      background: var(--white); padding: 2rem;
+      border-radius: 3px; border: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { border-color: var(--gold); box-shadow: 0 4px 24px rgba(212,168,67,0.1); }
+    .service-icon { width: 48px; height: 48px; background: rgba(212,168,67,0.1); border-radius: 3px; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; margin-bottom: 1.2rem; }
+    .service-card h3 { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.85rem; color: var(--muted); }
+
+    /* PROCESS */
+    #process { padding: 100px 5%; background: var(--white); }
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 3.5rem; position: relative; }
+    .process-grid::before {
+      content: '';
+      position: absolute; top: 32px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .process-step { padding: 0 1.5rem; text-align: center; }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--navy); color: var(--gold);
+      font-family: 'DM Serif Display', serif; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; border: 2px solid rgba(212,168,67,0.3);
+    }
+    .process-step h3 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .process-step p { font-size: 0.82rem; color: var(--muted); }
+
+    /* WHY US */
+    #why { padding: 100px 5%; background: var(--navy); }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-content .heading { color: var(--white); }
+    .why-content .subheading { color: rgba(255,255,255,0.5); }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .why-list li { display: flex; gap: 1rem; align-items: flex-start; }
+    .why-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.2); display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+    .why-list h4 { font-size: 0.9rem; color: var(--white); margin-bottom: 0.2rem; }
+    .why-list p { font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+    .credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.15); }
+    .cred-box { background: var(--navy-mid); padding: 2rem; text-align: center; }
+    .cred-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--gold); display: block; }
+    .cred-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem; }
+
+    /* QUOTE FORM */
+    #quote { padding: 100px 5%; background: var(--light); }
+    .quote-inner { max-width: 680px; margin: 0 auto; }
+    .quote-inner .heading { text-align: center; }
+    .quote-inner .subheading { text-align: center; margin-left: auto; margin-right: auto; margin-bottom: 3rem; }
+    .quote-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .quote-form input, .quote-form select, .quote-form textarea {
+      width: 100%; padding: 0.9rem 1.2rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus { outline: none; border-color: var(--gold); }
+    .quote-form textarea { resize: none; height: 120px; }
+    .quote-form .submit-btn {
+      background: var(--navy); color: var(--white); border: none;
+      padding: 1rem; font-family: 'DM Sans', sans-serif;
+      font-weight: 700; font-size: 0.9rem; border-radius: 2px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .quote-form .submit-btn:hover { background: var(--navy-mid); }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* CONTACT BAR */
+    #contact { background: var(--navy); padding: 60px 5%; }
+    .contact-bar { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; max-width: 900px; margin: 0 auto; }
+    .contact-item { display: flex; align-items: center; gap: 1rem; }
+    .c-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(212,168,67,0.1); border: 1px solid rgba(212,168,67,0.2); display: flex; align-items: center; justify-content: center; color: var(--gold); }
+    .contact-item h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem; }
+    .contact-item p, .contact-item a { font-size: 0.9rem; color: var(--white); text-decoration: none; }
+    .contact-item a:hover { color: var(--gold); }
+
+    /* FOOTER */
+    footer { background: #080e15; padding: 2rem 5%; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .f-logo { display: flex; align-items: center; gap: 0.6rem; }
+    .f-logo-mark { width: 28px; height: 28px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.75rem; color: var(--navy); }
+    .f-logo-text { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.75rem; color: rgba(255,255,255,0.3); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid::before { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; text-align: center; }
+      .hero-content { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-mark">PB</div>
+    <div class="logo-text">ProBuild <span>Co.</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#quote">Get a Quote</a></li>
+  </ul>
+  <a href="tel:+15554447890" class="nav-phone"><i class="fas fa-phone phone-icon"></i> (555) 444-7890</a>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-shield-halved" style="color:var(--gold);font-size:0.8rem;"></i>
+      <span>Licensed &amp; Fully Insured · Est. 2009</span>
+    </div>
+    <h1 class="hero-title">We Build What<br/>You <em>Imagine.</em></h1>
+    <p class="hero-sub">From kitchen remodels to full home additions — ProBuild Co. delivers quality craftsmanship, honest timelines, and no surprises on your bill.</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-gold">Get a Free Quote</a>
+      <a href="#services" class="btn-line">See Our Work</a>
+    </div>
+    <div class="trust-strip">
+      <div class="trust-item"><i class="fas fa-certificate"></i><span>Licensed General Contractor</span></div>
+      <div class="trust-item"><i class="fas fa-star"></i><span>4.9/5 on Google (180+ reviews)</span></div>
+      <div class="trust-item"><i class="fas fa-handshake"></i><span>Free estimates, always</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="eyebrow">What We Do</div>
+  <h2 class="heading">Our Services</h2>
+  <p class="subheading">We handle all phases of residential renovation and construction — from the first nail to the final coat of paint.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-kitchen-set"></i></div>
+      <h3>Kitchen Remodels</h3>
+      <p>Full kitchen renovations including cabinets, counters, flooring, plumbing, and electrical. Designed to your spec.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-bath"></i></div>
+      <h3>Bathroom Remodels</h3>
+      <p>Complete bathroom renovations, walk-in showers, vanities, tile work, and fixture upgrades.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-house"></i></div>
+      <h3>Home Additions</h3>
+      <p>Expand your square footage with a new bedroom, family room, garage, or second story addition.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+      <h3>Interior Renovation</h3>
+      <p>Basement finishing, open-plan conversions, flooring, drywall, painting, and trim work.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-tree"></i></div>
+      <h3>Decks &amp; Outdoor</h3>
+      <p>Custom decks, patios, pergolas, and outdoor living spaces built to last the weather.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-building"></i></div>
+      <h3>Commercial Build-Outs</h3>
+      <p>Office and retail interior build-outs for small businesses. On time, within budget.</p>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="eyebrow">How It Works</div>
+  <h2 class="heading">Simple Process. No Surprises.</h2>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <h3>Free Consultation</h3>
+      <p>We visit your home, discuss your vision, and take measurements. No cost, no pressure.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <h3>Detailed Quote</h3>
+      <p>You get a fully itemized quote within 48 hours — materials, labor, timeline, all spelled out.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <h3>We Get to Work</h3>
+      <p>Our crew shows up on schedule, keeps you updated daily, and treats your home with respect.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <h3>Final Walkthrough</h3>
+      <p>We walk the finished project with you. Nothing is closed out until you're completely satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="why-grid">
+    <div class="why-content">
+      <div class="eyebrow" style="color:var(--gold);">Why ProBuild</div>
+      <h2 class="heading" style="color:var(--white);">Built on Trust.<br/>Backed by Results.</h2>
+      <p class="subheading" style="color:rgba(255,255,255,0.45);">We've been working with homeowners in this community for 15+ years. Here's what sets us apart.</p>
+      <ul class="why-list">
+        <li>
+          <div class="why-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div><h4>Fixed-Price Contracts</h4><p>What we quote is what you pay. Zero hidden fees or surprise charges at the end.</p></div>
+        </li>
+        <li>
+          <div class="why-icon"><i class="fas fa-calendar-check"></i></div>
+          <div><h4>On-Time Completion</h4><p>We build realistic timelines and stick to them. If we're late, we make it right.</p></div>
+        </li>
+        <li>
+          <div class="why-icon"><i class="fas fa-shield-halved"></i></div>
+          <div><h4>Fully Licensed &amp; Insured</h4><p>All permits pulled, all work up to code. You're protected from day one to handover.</p></div>
+        </li>
+        <li>
+          <div class="why-icon"><i class="fas fa-star"></i></div>
+          <div><h4>2-Year Workmanship Warranty</h4><p>We stand behind our work. Any defect in workmanship is fixed at our cost.</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="credentials">
+      <div class="cred-box">
+        <span class="cred-num">15+</span>
+        <span class="cred-label">Years in Business</span>
+      </div>
+      <div class="cred-box">
+        <span class="cred-num">600+</span>
+        <span class="cred-label">Projects Completed</span>
+      </div>
+      <div class="cred-box">
+        <span class="cred-num">4.9★</span>
+        <span class="cred-label">Google Rating</span>
+      </div>
+      <div class="cred-box">
+        <span class="cred-num">2yr</span>
+        <span class="cred-label">Workmanship Warranty</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="quote-inner">
+    <div class="eyebrow" style="text-align:center;">Free Estimate</div>
+    <h2 class="heading">Get Your Free Quote</h2>
+    <p class="subheading">Tell us about your project and we'll get back to you within 24 hours with a consultation time.</p>
+    <form class="quote-form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="First Name"/>
+        <input type="text" placeholder="Last Name"/>
+      </div>
+      <div class="form-row">
+        <input type="email" placeholder="Email Address"/>
+        <input type="tel" placeholder="Phone Number"/>
+      </div>
+      <div class="form-row">
+        <select><option value="">Project Type</option><option>Kitchen Remodel</option><option>Bathroom Remodel</option><option>Home Addition</option><option>Deck / Outdoor</option><option>Interior Renovation</option><option>Commercial Build-Out</option><option>Other</option></select>
+        <select><option value="">Estimated Budget</option><option>Under $15,000</option><option>$15,000 – $50,000</option><option>$50,000 – $150,000</option><option>$150,000+</option></select>
+      </div>
+      <input type="text" placeholder="Project Address / Location"/>
+      <textarea placeholder="Tell us about your project — what are you looking to do?"></textarea>
+      <button type="submit" class="submit-btn">Request Free Estimate →</button>
+      <p class="form-note">We respond within 24 hours. No spam, no pressure.</p>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-bar">
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-phone"></i></div>
+      <div><h4>Call Us</h4><a href="tel:+15554447890">(555) 444-7890</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-envelope"></i></div>
+      <div><h4>Email</h4><a href="mailto:hello@probuildco.com">hello@probuildco.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-location-dot"></i></div>
+      <div><h4>Office</h4><p>89 Trade Street, Suite 4</p></div>
+    </div>
+    <div class="contact-item">
+      <div class="c-icon"><i class="fas fa-clock"></i></div>
+      <div><h4>Hours</h4><p>Mon–Fri: 7 AM – 6 PM</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-row">
+    <div class="f-logo">
+      <div class="f-logo-mark">PB</div>
+      <div class="f-logo-text">ProBuild Co.</div>
+    </div>
+    <p class="footer-copy">© 2026 ProBuild Co. · Licensed General Contractor · All rights reserved</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelector('.hamburger').addEventListener('click', function() {
+    const links = document.querySelector('.nav-links');
+    const open = links.style.display === 'flex';
+    links.style.cssText = open ? '' : 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(15,31,46,0.98);padding:1.5rem 5%;gap:1.2rem;z-index:99;';
+  });
+</script>
+</body>
+</html>
